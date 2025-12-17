@@ -13,4 +13,13 @@ router.post("/", async (req, res) => {
   res.json(todo);
 });
 
+router.get("/:id", async (req, res) => {
+  try {
+    const todo = await Todo.findById(req.params.id);
+    res.json(todo);
+  } catch {
+    res.status(404).json({ error: "Not found" });
+  }
+});
+
 export default router;
