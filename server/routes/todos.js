@@ -13,4 +13,11 @@ router.post("/", async (req, res) => {
   res.json(todo);
 });
 
+router.patch("/:id/toggle", async (req, res) => {
+  const todo = await Todo.findById(req.params.id);
+  todo.completed = !todo.completed;
+  await todo.save();
+  res.json(todo);
+})
+
 export default router;
