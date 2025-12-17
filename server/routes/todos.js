@@ -9,15 +9,7 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-    if (!req.body.priority) {
-    return res.status(400).json({ error: "priority is required" });
-  }
-
-  const todo = await Todo.create({
-    text: req.body.text,
-    completed: false,
-    priority: req.body.priority
-  });
+  const todo = await Todo.create(req.body);
   res.json(todo);
 });
 

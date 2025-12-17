@@ -9,7 +9,7 @@ export async function addTodo(text) {
   const res = await fetch(API_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, completed: false })
+    body: JSON.stringify({ title: text, completed: false })
   });
   return res.json();
 }

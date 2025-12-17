@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const TodoSchema = new mongoose.Schema({
-  text: String,
+  title: String,
   completed: Boolean
 });
 
