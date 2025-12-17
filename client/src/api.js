@@ -13,3 +13,10 @@ export async function addTodo(text) {
   });
   return res.json();
 }
+
+export async function toggleTodo(id) {
+  const res = await fetch(`${API_URL}/${id}/toggle`, {
+    method: "PATCH"
+  });
+  return res.json();
+}
